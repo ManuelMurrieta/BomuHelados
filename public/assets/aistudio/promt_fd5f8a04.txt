@@ -1,0 +1,42 @@
+Rediseña y mejora la UX/UI de la sección "PUNTO DE VENTA - Registrar ventas" de mi aplicación móvil de ventas (Next.js + React + Tailwind CSS) para que sea mucho más rápida, intuitiva y amigable para un cajero que atiende desde el celular con una sola mano.
+
+MANTÉN EL DISEÑO BASE:
+- Conserva exactamente la misma estética cálida, paleta de colores crema/dorado/marrón, bordes redondeados y estructura de tarjetas (cards) que ya tiene la interfaz.
+- Usa una tipografía sans-serif limpia con números tabulares (`tabular-nums`) para todos los montos, precios, cantidades y totales, mejorando su legibilidad rápida.
+
+MEJORAS FUNCIONALES Y DE INTERFAZ A IMPLEMENTAR:
+
+1. Lenguaje más natural y cercano:
+   - Cambia el subtítulo técnico "Agrega de 1 a 20 líneas y guarda todas en un solo envío." por: "Arma el pedido del cliente y registra el cobro."
+   - Cambia "Total del lote" por: "Total a cobrar".
+
+2. Control rápido de cantidad (- / +):
+   - Reemplaza el input numérico simple de "Cantidad" por un stepper táctil grande con botones `-` y `+` a los costados del número (mínimo 1), permitiendo sumar o restar unidades con un solo toque sin abrir el teclado del celular. Mantén el subtotal de cada línea visible a la derecha.
+
+3. Gestión de múltiples líneas (1 a 20 productos):
+   - Cuando exista más de 1 producto agregado, muestra un botón discreto de eliminar (`×` o ícono de basura) en la esquina superior derecha de cada tarjeta de producto (`Producto 2`, `Producto 3`, etc.) para poder quitarlo fácilmente.
+   - Si el usuario vuelve a seleccionar un producto que ya está en otra línea, opcionalmente muestra una alerta sutil o suma la cantidad automáticamente para evitar duplicados accidentales.
+
+4. Selector directo de Medio de Pago (Segmented Control):
+   - Reemplaza el `<select>` desplegable de "Medio de pago para todas" por botones tipo píldora (pills) visibles en una sola fila: `Efectivo` y `Virtual (Yape/Plin)` con estado activo bien diferenciado, ahorrando clics y evitando errores de registro.
+
+5. Calculadora rápida de vuelto (solo visible cuando el pago es "Efectivo"):
+   - Debajo del selector de pago (cuando esté seleccionado "Efectivo"), agrega un bloque compacto y opcional de "Calcular vuelto":
+     - Botones rápidos de billetes frecuentes: `Exacto`, `S/ 5`, `S/ 10`, `S/ 20`, `S/ 50` + un input numérico pequeño "Paga con S/".
+     - Muestra en tiempo real y bien resaltado el monto de **"Vuelto: S/ X.XX"** (o "Falta: S/ X.XX" si el monto ingresado es menor al total).
+
+6. Feedback inmediato al registrar:
+   - Mantén el botón principal ancho en la parte inferior ("Registrar X venta(s) • S/ XX.XX").
+   - Al guardar, muestra una notificación flotante (toast) confirmando el registro con una opción rápida de "Deshacer" durante 5 segundos por si hubo un toque accidental, y resetea el formulario limpio para el siguiente cliente.
+
+
+7. Selector directo de Medio de Pago (Segmented Control con opción Mixta):
+   - Reemplaza el `<select>` desplegable de "Medio de pago para todas" por 3 botones tipo píldora (pills) visibles en una sola fila: `Efectivo`, `Virtual (Yape/Plin)` y `Mixto`, con estado activo bien diferenciado.
+
+8. Lógica dinámica según el medio de pago seleccionado:
+   - Si selecciona "Efectivo": muestra el bloque compacto de "Calcular vuelto" con botones rápidos (`Exacto`, `S/ 5`, `S/ 10`, `S/ 20`, `S/ 50`) + un input numérico "Paga con S/" que calcule y resalte en tiempo real el **"Vuelto: S/ X.XX"** (o "Falta: S/ X.XX").
+   - Si selecciona "Mixto": despliega dos campos numéricos lado a lado (`Efectivo S/` y `Virtual S/`):
+     - Al escribir el monto en uno de los dos campos, calcula y autocompleta automáticamente la diferencia restante en el otro para que siempre cuadre con el "Total a cobrar" (ej. si el total es S/ 10.00 y escribe S/ 4.00 en Virtual, Efectivo se actualiza solo a S/ 6.00).
+     - Valida que la suma de ambos coincida exactamente con el total antes de permitir registrar la venta.
+
+asegura que sea 100% responsive (mobile-first) y con áreas táctiles cómodas (mínimo 44px de alto en botones e inputs).

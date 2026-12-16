@@ -63,7 +63,13 @@ export function AdminPurchases({ products, purchases }: AdminPurchasesProps) {
     })
     setSaving(false)
     if (!result.success) {
-      toast.error(result.reason === 'unauthorized' ? 'La sesión no tiene permiso para registrar compras.' : 'No se pudo guardar la compra. Verifica los datos e intenta de nuevo.')
+      toast.error(
+        result.reason === 'unauthorized'
+          ? 'La sesión no tiene permiso para registrar compras.'
+          : 'detail' in result && result.detail
+            ? result.detail
+            : 'No se pudo guardar la compra. Verifica los datos e intenta de nuevo.',
+      )
       return
     }
     toast.success('Compra guardada en el historial')
