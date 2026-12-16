@@ -2,22 +2,9 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
+  --font-sans: var(--font-geist-sans), 'Geist Fallback';
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -44,6 +31,44 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
+
+:root {
+  color-scheme: light;
+  --background: #f4f0e7;
+  --foreground: #34251b;
+  --card: #fffcf5;
+  --card-foreground: #34251b;
+  --popover: #fffcf5;
+  --popover-foreground: #34251b;
+  --primary: #b77b28;
+  --primary-foreground: #fffcf5;
+  --secondary: color-mix(in oklab, #b77b28 13%, #f4f0e7);
+  --secondary-foreground: #34251b;
+  --muted: color-mix(in oklab, #34251b 7%, #f4f0e7);
+  --muted-foreground: #817366;
+  --accent: color-mix(in oklab, #b77b28 13%, #f4f0e7);
+  --accent-foreground: #34251b;
+  --destructive: #34251b;
+  --border: color-mix(in oklab, #34251b 16%, transparent);
+  --input: color-mix(in oklab, #34251b 22%, transparent);
+  --ring: #b77b28;
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    background: var(--background);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
 
 :root {
   color-scheme: light;
