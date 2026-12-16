@@ -8,8 +8,8 @@ const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Bomu Helados | Punto de venta',
-  description: 'Registro rápido y seguro de ventas para el equipo de Bomu Helados.',
+  title: 'Bomu Helados | Caja y administración',
+  description: 'Punto de venta, reportes, compras y control de costos para el equipo de Bomu Helados.',
   generator: 'v0.app',
   icons: {
     icon: [

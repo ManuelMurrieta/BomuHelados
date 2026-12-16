@@ -53,14 +53,14 @@ export function LoginForm() {
           </div>
           <div>
             <p className="font-semibold tracking-[0.16em] text-foreground">BOMU HELADOS</p>
-            <p className="text-sm text-muted-foreground">Punto de venta</p>
+            <p className="text-sm text-muted-foreground">Caja y administración</p>
           </div>
         </div>
 
         <Card className="border-0 shadow-lg">
           <CardHeader>
             <CardTitle className="text-xl">Acceso del equipo</CardTitle>
-            <CardDescription>Ingresa con tu cuenta autorizada para registrar ventas.</CardDescription>
+            <CardDescription>Ingresa con tu cuenta autorizada para acceder a caja o administración.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit}>
@@ -90,11 +90,11 @@ export function LoginForm() {
                     required
                     className="h-12 rounded-xl bg-card px-3"
                   />
-                  <FieldDescription>Solo los usuarios con rol de caja pueden registrar ventas.</FieldDescription>
+                  <FieldDescription>Tu panel se determina según el rol asignado a tu cuenta.</FieldDescription>
                   {message && <FieldError>{message}</FieldError>}
                 </Field>
                 <Button type="submit" disabled={isSubmitting || !email.trim() || !password} className="h-12 w-full rounded-full text-base">
-                  {isSubmitting ? 'Ingresando…' : 'Ingresar a caja'}
+                  {isSubmitting ? 'Ingresando…' : 'Ingresar'}
                 </Button>
               </FieldGroup>
             </form>
